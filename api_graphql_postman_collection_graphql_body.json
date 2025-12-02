@@ -1,0 +1,145 @@
+{
+  "info": {
+    "name": "resort_api_graphql (GraphQL body)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01. Test field",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "{ testField:testField }",
+            "variables": "{}"
+          }
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "02. Resort show (id:1)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "{ resort:resort(id:1){ name email description } }",
+            "variables": "{}"
+          }
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "03. Resort with apartments (id:1)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "{ resort:resort(id:1){ name email description apts:apartments{ id room_type resort_id description } } }",
+            "variables": "{}"
+          }
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "04. All resorts with apartments",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "{ resorts:all_resorts{ id name email description apts:apartments{ id room_type resort_id description } } }",
+            "variables": "{}"
+          }
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "05. Apartment show (id:2)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "{ apartment:apartment(id:2){ room_type description resort_id } }",
+            "variables": "{}"
+          }
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "06. Mutation — createResort",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "mutation{ new_resort:createResort(name:\"Hannila\",email:\"anna@mail.ru\"){ id name email } }",
+            "variables": "{}"
+          }
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "07. Mutation — createApartment",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "mutation{ new_apartment:createApartment(resort_id:3,room_type:\"Single Room\",description:\"A very alone\"){ id room_type description } }",
+            "variables": "{}"
+          }
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "08. All resorts (after mutations)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "{ resorts:all_resorts{ id name email description apts:apartments{ id room_type resort_id description } } }",
+            "variables": "{}"
+          }
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    }
+  ]
+}
+

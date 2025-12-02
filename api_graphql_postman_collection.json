@@ -1,0 +1,79 @@
+{
+  "info": {
+    "name": "resort_api_graphql",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01. Test field",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/graphql?query={testField:testField}"
+      }
+    },
+    {
+      "name": "02. Resort show (id:1)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/graphql?query={resort:resort(id:1){name,email,description}}"
+      }
+    },
+    {
+      "name": "03. Resort with apartments (id:1)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/graphql?query={resort:resort(id:1){name,email,description,apts:apartments{id,room_type,resort_id,description}}}"
+      }
+    },
+    {
+      "name": "04. All resorts with apartments",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/graphql?query={resorts:all_resorts{id,name,email,description,apts:apartments{id,room_type,resort_id,description}}}"
+      }
+    },
+    {
+      "name": "05. Apartment show (id:2)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/graphql?query={apartment:apartment(id:2){room_type,description,resort_id}}"
+      }
+    },
+    {
+      "name": "06. Mutation — createResort",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation{new_resort:createResort(name:\\\"Hannila\\\",email:\\\"anna@mail.ru\\\"){id,name,email}}\"}"
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "07. Mutation — createApartment",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation{new_apartment:createApartment(resort_id:3,room_type:\\\"Single Room\\\",description:\\\"A very alone\\\"){id,room_type,description}}\"}"
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "08. All resorts (after mutations)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/graphql?query={resorts:all_resorts{id,name,email,description,apts:apartments{id,room_type,resort_id,description}}}"
+      }
+    }
+  ]
+}
+
